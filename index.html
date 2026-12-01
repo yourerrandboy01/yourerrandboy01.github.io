@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nauval Azmi S | Data Science Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --badge: #0f2942;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 2.5rem 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    header h1 { font-size: 2.2rem; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+    header p.subtitle { color: var(--accent); font-weight: 600; font-size: 1.05rem; margin-bottom: 0.8rem; }
+    header p.bio { color: var(--muted); max-width: 680px; margin: 0 auto 1.4rem; font-size: 0.98rem; }
+    .header-links { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    h2.section-title {
+      font-size: 1.35rem;
+      margin-bottom: 1.2rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    @media (max-width: 500px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--badge);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.7rem;
+      width: fit-content;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.9rem; }
+    .metrics {
+      background: rgba(15, 23, 42, 0.6);
+      border-left: 3px solid var(--accent);
+      padding: 0.55rem 0.75rem;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .tag {
+      font-size: 0.78rem;
+      background: #0f172a;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+    .card a.repo-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .card a.repo-link:hover { text-decoration: underline; }
+
+    .skills-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+    .skills-box p { color: var(--muted); font-size: 0.93rem; margin-bottom: 0.5rem; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Nauval Azmi Silalahi</h1>
+      <p class="subtitle">Data Science Fresh Graduate &bull; Data Analytics, NLP &amp; Statistical Modeling</p>
+      <p class="bio">
+        Bachelor of Data Science (Telkom University) focused on reproducible Python pipelines, data quality auditing, time-series forecasting, and natural language processing.
+      </p>
+      <div class="header-links">
+        <a class="btn btn-primary" href="https://github.com/yourerrandboy01?tab=repositories" target="_blank">View All GitHub Repos</a>
+        <a class="btn btn-outline" href="https://github.com/yourerrandboy01" target="_blank">@yourerrandboy01</a>
+      </div>
+    </header>
+
+    <h2 class="section-title">Featured Data Science Projects</h2>
+    <div class="grid">
+
+      <div class="card">
+        <div>
+          <span class="card-tag">Data Quality &amp; Profiling</span>
+          <h3>Census Data Quality &amp; Profiling Audit</h3>
+          <p>Automated auditing pipeline inspecting 32,561 census records for hidden <code>"?"</code> missingness, exact duplicates, whitespace errors, and domain range violations prior to statistical reporting.</p>
+          <div class="metrics">
+            <strong>Key Findings:</strong> Caught 24 duplicate rows, 5.66% hidden missingness in occupation, and 208 range flags &rarr; 30,139 validated records.
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Data Auditing</span>
+            <span class="tag">Matplotlib</span>
+          </div>
+        </div>
+        <a class="repo-link" href="https://github.com/yourerrandboy01/census-data-quality-audit" target="_blank">View Repository &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-tag">Anomaly Detection</span>
+          <h3>Census Anomaly &amp; Outlier Detection</h3>
+          <p>Unsupervised multivariate outlier detection across 32,537 census records using standardized demographic, work-hour, and capital gain/loss attributes.</p>
+          <div class="metrics">
+            <strong>Key Findings:</strong> Isolated 977 anomalous records (~3.0% contamination) via Isolation Forest with top scores up to 0.1507.
+          </div>
+          <div class="tags">
+            <span class="tag">Scikit-Learn</span>
+            <span class="tag">Isolation Forest</span>
+            <span class="tag">StandardScaler</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+        <a class="repo-link" href="https://github.com/yourerrandboy01/census-anomaly-outlier-detection" target="_blank">View Repository &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-tag">Time-Series Forecasting</span>
+          <h3>Daily &amp; Weekly Store Sales Forecasting</h3>
+          <p>Chronological 30-day retail sales forecast built from 3M+ transaction records using lag, rolling average, and calendar features against a seasonal baseline.</p>
+          <div class="metrics">
+            <strong>Key Findings:</strong> Random Forest cut MAE by ~35.3% (52,548 vs. 81,284 Lag-7 baseline) across the 30-day holdout window.
+          </div>
+          <div class="tags">
+            <span class="tag">Time-Series</span>
+            <span class="tag">Random Forest</span>
+            <span class="tag">Feature Engineering</span>
+            <span class="tag">Pandas</span>
+          </div>
+        </div>
+        <a class="repo-link" href="https://github.com/yourerrandboy01/store-sales-time-series-forecasting" target="_blank">View Repository &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-tag">Text EDA &amp; NLP</span>
+          <h3>Live-Chat Customer Inquiry Word Cloud &amp; Bigrams</h3>
+          <p>Exploratory text analytics extracting high-frequency keywords, bigrams, and category-level inquiry patterns from customer support conversations.</p>
+          <div class="metrics">
+            <strong>Key Outputs:</strong> Automated text normalization, top bigram rankings, and overall/category word cloud visualizations.
+          </div>
+          <div class="tags">
+            <span class="tag">NLP</span>
+            <span class="tag">Text Mining</span>
+            <span class="tag">WordCloud</span>
+            <span class="tag">Hugging Face</span>
+          </div>
+        </div>
+        <a class="repo-link" href="https://github.com/yourerrandboy01/live-chat-inquiry-wordcloud" target="_blank">View Repository &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-tag">Undergraduate Thesis &bull; NLP</span>
+          <h3>Indonesian Food Price Sentiment Classification (DistilBERT)</h3>
+          <p>Comparative NLP study evaluating DistilBERT sentiment classification on Indonesian social media food-price discussions across fine-tuning strategies and preprocessing pipelines.</p>
+          <div class="metrics">
+            <strong>Methodology:</strong> Benchmarked Standard Configuration, Random Search, and Bayesian Optimization across Preprocessing-First vs. Translation-First pipelines.
+          </div>
+          <div class="tags">
+            <span class="tag">DistilBERT</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">Transformers</span>
+            <span class="tag">Bayesian Optimization</span>
+          </div>
+        </div>
+        <a class="repo-link" href="https://github.com/yourerrandboy01?tab=repositories" target="_blank">View on GitHub &rarr;</a>
+      </div>
+
+    </div>
+
+    <h2 class="section-title">Technical Toolkit</h2>
+    <div class="skills-box">
+      <p><strong>Languages &amp; Data Processing:</strong> Python (Pandas, NumPy, Scikit-Learn, PyTorch, XGBoost), SQL (PostgreSQL, MySQL, BigQuery, SQLite)</p>
+      <p><strong>Analytics &amp; Tools:</strong> Microsoft Excel, Google Sheets, Tableau, Hugging Face Datasets, Matplotlib, Git &amp; GitHub</p>
+    </div>
+
+    <footer>
+      &copy; 2026 Nauval Azmi Silalahi &bull; Hosted on GitHub Pages
+    </footer>
+  </div>
+</body>
+</html>
