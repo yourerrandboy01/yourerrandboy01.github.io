@@ -3,252 +3,543 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nauval Azmi S | Data Science Portfolio</title>
+  <title>Nauval Azmi Silalahi — Data Audit &lt;&amp;&gt; &lt;modeling&gt;</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0284c7;
-      --badge: #0f2942;
+      --nav-bg: #141517;
+      --white: #ffffff;
+      --surface: #f5f6f8;
+      --ink: #1e2022;
+      --muted: #6c727a;
+      --light-muted: #9aa0a6;
+      --accent: #2b7de9;
+      --border: #e5e7eb;
+      --card-border: #eceef1;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 2rem 1rem 4rem;
-    }
-    .container { max-width: 960px; margin: 0 auto; }
-    header {
-      text-align: center;
-      padding: 2.5rem 1rem 2rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 2.5rem;
-    }
-    header h1 { font-size: 2.2rem; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
-    header p.subtitle { color: var(--accent); font-weight: 600; font-size: 1.05rem; margin-bottom: 0.8rem; }
-    header p.bio { color: var(--muted); max-width: 680px; margin: 0 auto 1.4rem; font-size: 0.98rem; }
-    .header-links { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
-    .btn {
-      display: inline-block;
-      padding: 0.55rem 1.1rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: 0.2s;
-    }
-    .btn-primary { background: var(--accent); color: #0f172a; }
-    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
-    .btn-outline { border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-    h2.section-title {
-      font-size: 1.35rem;
-      margin-bottom: 1.2rem;
-      color: var(--text);
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* Top Dark Navigation Bar */
+    .topbar {
+      background: var(--nav-bg);
+      color: #d1d5db;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 58px;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      justify-content: space-between;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 2.5rem;
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: -0.04em;
+      text-decoration: none;
     }
-    @media (max-width: 500px) { .grid { grid-template-columns: 1fr; } }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      list-style: none;
+      font-size: 0.86rem;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: #ffffff; }
+    .nav-social {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .nav-social a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.25rem 0.5rem;
+      border: 1px solid #2e3238;
+      border-radius: 4px;
+      transition: all 0.15s;
+    }
+    .nav-social a:hover {
+      color: #ffffff;
+      border-color: var(--accent);
+    }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.4rem;
+    /* Split Hero Section */
+    .hero {
+      background: var(--white);
+      padding: 3.2rem 1.5rem 2.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .hero-side.left { text-align: right; }
+    .hero-side.right { text-align: left; }
+    .hero-title {
+      font-size: 2.65rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 0.65rem;
+    }
+    .hero-title .code-bracket {
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .hero-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 270px;
+      line-height: 1.55;
+    }
+    .hero-side.left .hero-desc { margin-left: auto; }
+    .hero-side.right .hero-desc { margin-right: auto; }
+    .hl-blue { color: var(--accent); font-weight: 500; }
+    .hl-dark { color: var(--ink); font-weight: 600; }
+
+    .hero-center {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.15s, border-color 0.15s;
+      align-items: center;
+      justify-content: center;
     }
-    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .card-tag {
-      display: inline-block;
+    .hero-name-tag {
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Portfolio / Work Section on Soft Gray */
+    .work-section {
+      background: var(--surface);
+      padding: 3rem 1.5rem 3.5rem;
+    }
+    .section-header {
+      max-width: 1020px;
+      margin: 0 auto 2.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .section-header::before,
+    .section-header::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #dfe3e8;
+    }
+    .section-header span {
       font-size: 0.75rem;
       font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      background: var(--badge);
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
-      margin-bottom: 0.7rem;
-      width: fit-content;
+      color: var(--light-muted);
+      white-space: nowrap;
     }
-    .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
-    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.9rem; }
-    .metrics {
-      background: rgba(15, 23, 42, 0.6);
-      border-left: 3px solid var(--accent);
-      padding: 0.55rem 0.75rem;
-      font-size: 0.85rem;
-      color: #e2e8f0;
-      border-radius: 4px;
-      margin-bottom: 1rem;
-    }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
-    .tag {
-      font-size: 0.78rem;
-      background: #0f172a;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-    }
-    .card a.repo-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-    .card a.repo-link:hover { text-decoration: underline; }
 
-    .skills-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.4rem;
+    .cards-grid {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
     }
-    .skills-box p { color: var(--muted); font-size: 0.93rem; margin-bottom: 0.5rem; }
-    footer {
-      text-align: center;
+
+    .work-card {
+      background: var(--white);
+      border: 1px solid var(--card-border);
+      border-radius: 3px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .work-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+      border-color: #cbd5e1;
+    }
+    .card-thumb {
+      height: 168px;
+      background: #f8fafc;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .card-body {
+      padding: 1rem 1.15rem 1.15rem;
+    }
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+    }
+    .card-meta {
+      font-size: 0.78rem;
+      color: var(--light-muted);
+    }
+
+    /* About & Toolkit Strip */
+    .about-section {
+      background: var(--white);
+      padding: 2.8rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .about-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .about-inner h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+      color: var(--ink);
+    }
+    .about-inner p {
+      font-size: 0.9rem;
       color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 3rem;
+      margin-bottom: 0.7rem;
+    }
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.6rem;
+    }
+    .stack-pill {
+      font-size: 0.78rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 1.4rem 1.5rem;
+      font-size: 0.8rem;
+      color: var(--light-muted);
+    }
+    .footer-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.3rem;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-side.left, .hero-side.right { text-align: center; }
+      .hero-desc { margin: 0 auto !important; }
+      .cards-grid { grid-template-columns: 1fr 1fr; }
+      .about-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .nav-links { display: none; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.15rem; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Nauval Azmi Silalahi</h1>
-      <p class="subtitle">Data Science Fresh Graduate &bull; Data Analytics, NLP &amp; Statistical Modeling</p>
-      <p class="bio">
-        Bachelor of Data Science (Telkom University) focused on reproducible Python pipelines, data quality auditing, time-series forecasting, and natural language processing.
-      </p>
-      <div class="header-links">
-        <a class="btn btn-primary" href="https://github.com/yourerrandboy01?tab=repositories" target="_blank">View All GitHub Repos</a>
-        <a class="btn btn-outline" href="https://github.com/yourerrandboy01" target="_blank">@yourerrandboy01</a>
+
+  <!-- Top Bar -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand-mark" title="Nauval Azmi Silalahi">NA</a>
+      <ul class="nav-links">
+        <li><a href="#about">about</a></li>
+        <li><a href="#work">portfolio</a></li>
+        <li><a href="#toolkit">toolkit</a></li>
+        <li><a href="https://github.com/yourerrandboy01?tab=repositories" target="_blank">repos</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+      <div class="nav-social">
+        <a href="https://github.com/yourerrandboy01" target="_blank">GitHub</a>
       </div>
-    </header>
+    </div>
+  </nav>
 
-    <h2 class="section-title">Featured Data Science Projects</h2>
-    <div class="grid">
-
-      <div class="card">
-        <div>
-          <span class="card-tag">Data Quality &amp; Profiling</span>
-          <h3>Census Data Quality &amp; Profiling Audit</h3>
-          <p>Automated auditing pipeline inspecting 32,561 census records for hidden <code>"?"</code> missingness, exact duplicates, whitespace errors, and domain range violations prior to statistical reporting.</p>
-          <div class="metrics">
-            <strong>Key Findings:</strong> Caught 24 duplicate rows, 5.66% hidden missingness in occupation, and 208 range flags &rarr; 30,139 validated records.
-          </div>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">Pandas</span>
-            <span class="tag">Data Auditing</span>
-            <span class="tag">Matplotlib</span>
-          </div>
-        </div>
-        <a class="repo-link" href="https://github.com/yourerrandboy01/census-data-quality-audit" target="_blank">View Repository &rarr;</a>
+  <!-- Split Identity Hero -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div class="hero-side left">
+        <h1 class="hero-title">data audit</h1>
+        <p class="hero-desc">
+          Data quality specialist auditing <span class="hl-blue">missingness &amp; anomalies</span> in structured datasets.
+        </p>
       </div>
 
-      <div class="card">
-        <div>
-          <span class="card-tag">Anomaly Detection</span>
-          <h3>Census Anomaly &amp; Outlier Detection</h3>
-          <p>Unsupervised multivariate outlier detection across 32,537 census records using standardized demographic, work-hour, and capital gain/loss attributes.</p>
-          <div class="metrics">
-            <strong>Key Findings:</strong> Isolated 977 anomalous records (~3.0% contamination) via Isolation Forest with top scores up to 0.1507.
-          </div>
-          <div class="tags">
-            <span class="tag">Scikit-Learn</span>
-            <span class="tag">Isolation Forest</span>
-            <span class="tag">StandardScaler</span>
-            <span class="tag">Python</span>
-          </div>
-        </div>
-        <a class="repo-link" href="https://github.com/yourerrandboy01/census-anomaly-outlier-detection" target="_blank">View Repository &rarr;</a>
+      <div class="hero-center">
+        <!-- Split Minimal Graphic: Left = Clean Audit Grid, Right = Code & Modeling Brackets -->
+        <svg width="230" height="220" viewBox="0 0 230 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Split Data Audit and Modeling Graphic">
+          <!-- Left half subtle tint -->
+          <rect x="18" y="18" width="97" height="184" rx="14" fill="#F0F7FF" />
+          <!-- Right half subtle tint -->
+          <rect x="115" y="18" width="97" height="184" rx="14" fill="#F8FAFC" />
+          <!-- Center divider -->
+          <line x1="115" y1="14" x2="115" y2="206" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="4 4" />
+
+          <!-- Left: Data Audit / Quality Bars & Check -->
+          <rect x="36" y="54" width="60" height="10" rx="5" fill="#2B7DE9" opacity="0.85" />
+          <rect x="36" y="76" width="46" height="10" rx="5" fill="#60A5FA" opacity="0.7" />
+          <rect x="36" y="98" width="54" height="10" rx="5" fill="#93C5FD" opacity="0.7" />
+          <circle cx="52" cy="140" r="16" fill="#2B7DE9" opacity="0.14" />
+          <path d="M46 140L50.5 144.5L59 135.5" stroke="#2B7DE9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="74" y="135" width="24" height="10" rx="5" fill="#2B7DE9" opacity="0.5" />
+
+          <!-- Right: <model> / Forecast Curve -->
+          <path d="M142 66L130 78L142 90" stroke="#1E2022" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M182 66L194 78L182 90" stroke="#1E2022" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M168 64L156 92" stroke="#2B7DE9" stroke-width="2.4" stroke-linecap="round" />
+
+          <polyline points="132,146 148,130 162,138 188,112" stroke="#1E2022" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="188" cy="112" r="4.5" fill="#2B7DE9" />
+          <rect x="132" y="158" width="60" height="7" rx="3.5" fill="#CBD5E1" />
+        </svg>
+        <div class="hero-name-tag">Nauval Azmi Silalahi &bull; B.Sc. Data Science</div>
       </div>
 
-      <div class="card">
-        <div>
-          <span class="card-tag">Time-Series Forecasting</span>
-          <h3>Daily &amp; Weekly Store Sales Forecasting</h3>
-          <p>Chronological 30-day retail sales forecast built from 3M+ transaction records using lag, rolling average, and calendar features against a seasonal baseline.</p>
-          <div class="metrics">
-            <strong>Key Findings:</strong> Random Forest cut MAE by ~35.3% (52,548 vs. 81,284 Lag-7 baseline) across the 30-day holdout window.
-          </div>
-          <div class="tags">
-            <span class="tag">Time-Series</span>
-            <span class="tag">Random Forest</span>
-            <span class="tag">Feature Engineering</span>
-            <span class="tag">Pandas</span>
-          </div>
-        </div>
-        <a class="repo-link" href="https://github.com/yourerrandboy01/store-sales-time-series-forecasting" target="_blank">View Repository &rarr;</a>
+      <div class="hero-side right">
+        <h2 class="hero-title"><span class="code-bracket">&lt;</span>modeling<span class="code-bracket">&gt;</span></h2>
+        <p class="hero-desc">
+          Python practitioner building <span class="hl-dark">forecasting &amp; NLP</span> pipelines in reproducible notebooks.
+        </p>
       </div>
+    </div>
+  </header>
 
-      <div class="card">
-        <div>
-          <span class="card-tag">Text EDA &amp; NLP</span>
-          <h3>Live-Chat Customer Inquiry Word Cloud &amp; Bigrams</h3>
-          <p>Exploratory text analytics extracting high-frequency keywords, bigrams, and category-level inquiry patterns from customer support conversations.</p>
-          <div class="metrics">
-            <strong>Key Outputs:</strong> Automated text normalization, top bigram rankings, and overall/category word cloud visualizations.
-          </div>
-          <div class="tags">
-            <span class="tag">NLP</span>
-            <span class="tag">Text Mining</span>
-            <span class="tag">WordCloud</span>
-            <span class="tag">Hugging Face</span>
-          </div>
-        </div>
-        <a class="repo-link" href="https://github.com/yourerrandboy01/live-chat-inquiry-wordcloud" target="_blank">View Repository &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div>
-          <span class="card-tag">Undergraduate Thesis &bull; NLP</span>
-          <h3>Indonesian Food Price Sentiment Classification (DistilBERT)</h3>
-          <p>Comparative NLP study evaluating DistilBERT sentiment classification on Indonesian social media food-price discussions across fine-tuning strategies and preprocessing pipelines.</p>
-          <div class="metrics">
-            <strong>Methodology:</strong> Benchmarked Standard Configuration, Random Search, and Bayesian Optimization across Preprocessing-First vs. Translation-First pipelines.
-          </div>
-          <div class="tags">
-            <span class="tag">DistilBERT</span>
-            <span class="tag">PyTorch</span>
-            <span class="tag">Transformers</span>
-            <span class="tag">Bayesian Optimization</span>
-          </div>
-        </div>
-        <a class="repo-link" href="https://github.com/yourerrandboy01?tab=repositories" target="_blank">View on GitHub &rarr;</a>
-      </div>
-
+  <!-- Latest Work Section -->
+  <section id="work" class="work-section">
+    <div class="section-header">
+      <span>Some of My Latest Work</span>
     </div>
 
-    <h2 class="section-title">Technical Toolkit</h2>
-    <div class="skills-box">
-      <p><strong>Languages &amp; Data Processing:</strong> Python (Pandas, NumPy, Scikit-Learn, PyTorch, XGBoost), SQL (PostgreSQL, MySQL, BigQuery, SQLite)</p>
-      <p><strong>Analytics &amp; Tools:</strong> Microsoft Excel, Google Sheets, Tableau, Hugging Face Datasets, Matplotlib, Git &amp; GitHub</p>
-    </div>
+    <div class="cards-grid">
 
-    <footer>
-      &copy; 2026 Nauval Azmi Silalahi &bull; Hosted on GitHub Pages
-    </footer>
-  </div>
+      <!-- Card 1: Census Data Quality Audit -->
+      <a class="work-card" href="https://github.com/yourerrandboy01/census-data-quality-audit" target="_blank">
+        <div class="card-thumb">
+          <svg width="220" height="125" viewBox="0 0 220 125" fill="none">
+            <rect x="10" y="10" width="200" height="105" rx="4" fill="#FFFFFF" stroke="#E2E8F0" />
+            <text x="22" y="30" fill="#1E2022" font-size="10" font-weight="700">Missingness &amp; Audit Summary</text>
+            <rect x="22" y="42" width="125" height="9" rx="2" fill="#EF4444" opacity="0.85" />
+            <text x="153" y="50" fill="#475569" font-size="8.5">5.66%</text>
+            <rect x="22" y="58" width="122" height="9" rx="2" fill="#F97316" opacity="0.85" />
+            <text x="150" y="66" fill="#475569" font-size="8.5">5.64%</text>
+            <rect x="22" y="74" width="52" height="9" rx="2" fill="#2B7DE9" opacity="0.85" />
+            <text x="80" y="82" fill="#475569" font-size="8.5">1.79%</text>
+            <text x="22" y="102" fill="#64748B" font-size="8">32,561 raw &rarr; 30,139 clean &bull; 24 dupes</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Census Data Quality Audit</div>
+          <div class="card-meta">Data Profiling &bull; 30,139 clean rows</div>
+        </div>
+      </a>
+
+      <!-- Card 2: Census Anomaly Detection -->
+      <a class="work-card" href="https://github.com/yourerrandboy01/census-anomaly-outlier-detection" target="_blank">
+        <div class="card-thumb">
+          <svg width="220" height="125" viewBox="0 0 220 125" fill="none">
+            <rect x="10" y="10" width="200" height="105" rx="4" fill="#FFFFFF" stroke="#E2E8F0" />
+            <text x="22" y="28" fill="#1E2022" font-size="10" font-weight="700">Isolation Forest Outliers</text>
+            <circle cx="42" cy="84" r="3" fill="#94A3B8" />
+            <circle cx="58" cy="78" r="3" fill="#94A3B8" />
+            <circle cx="74" cy="88" r="3" fill="#94A3B8" />
+            <circle cx="92" cy="74" r="3" fill="#94A3B8" />
+            <circle cx="110" cy="82" r="3" fill="#94A3B8" />
+            <circle cx="128" cy="70" r="3" fill="#94A3B8" />
+            <circle cx="146" cy="85" r="3" fill="#94A3B8" />
+            <circle cx="164" cy="36" r="4.5" fill="#DC2626" />
+            <circle cx="180" cy="44" r="4.5" fill="#DC2626" />
+            <circle cx="154" cy="48" r="4.5" fill="#DC2626" />
+            <text x="22" y="104" fill="#64748B" font-size="8">977 anomalies flagged (~3.0%)</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Census Anomaly Detection</div>
+          <div class="card-meta">Outlier Detection &bull; Isolation Forest</div>
+        </div>
+      </a>
+
+      <!-- Card 3: Store Sales Forecasting -->
+      <a class="work-card" href="https://github.com/yourerrandboy01/store-sales-time-series-forecasting" target="_blank">
+        <div class="card-thumb">
+          <svg width="220" height="125" viewBox="0 0 220 125" fill="none">
+            <rect x="10" y="10" width="200" height="105" rx="4" fill="#FFFFFF" stroke="#E2E8F0" />
+            <text x="22" y="28" fill="#1E2022" font-size="10" font-weight="700">30-Day Sales Forecast</text>
+            <polyline points="24,80 52,65 80,72 108,46 136,68 164,42 192,55" stroke="#1E2022" stroke-width="2" fill="none" />
+            <polyline points="24,78 52,68 80,69 108,50 136,64 164,45 192,53" stroke="#2B7DE9" stroke-width="2" stroke-dasharray="3 2" fill="none" />
+            <text x="22" y="104" fill="#64748B" font-size="8">RF MAE: 52,548 vs. 81,284 baseline</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Store Sales Forecasting</div>
+          <div class="card-meta">Time-Series &bull; Random Forest (-35% MAE)</div>
+        </div>
+      </a>
+
+      <!-- Card 4: Live-Chat Word Cloud & Bigrams -->
+      <a class="work-card" href="https://github.com/yourerrandboy01/live-chat-inquiry-wordcloud" target="_blank">
+        <div class="card-thumb">
+          <svg width="220" height="125" viewBox="0 0 220 125" fill="none">
+            <rect x="10" y="10" width="200" height="105" rx="4" fill="#FFFFFF" stroke="#E2E8F0" />
+            <text x="32" y="52" fill="#1E2022" font-size="16" font-weight="800">support</text>
+            <text x="115" y="46" fill="#2B7DE9" font-size="12" font-weight="700">order status</text>
+            <text x="48" y="74" fill="#475569" font-size="11" font-weight="600">refund</text>
+            <text x="105" y="76" fill="#64748B" font-size="13" font-weight="700">account</text>
+            <text x="65" y="92" fill="#94A3B8" font-size="9">bigrams &amp; word cloud</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Live-Chat Inquiry Word Cloud</div>
+          <div class="card-meta">Text EDA &bull; Keywords &amp; Bigrams</div>
+        </div>
+      </a>
+
+      <!-- Card 5: Food Price Sentiment Thesis -->
+      <a class="work-card" href="https://github.com/yourerrandboy01?tab=repositories" target="_blank">
+        <div class="card-thumb">
+          <svg width="220" height="125" viewBox="0 0 220 125" fill="none">
+            <rect x="10" y="10" width="200" height="105" rx="4" fill="#FFFFFF" stroke="#E2E8F0" />
+            <text x="22" y="28" fill="#1E2022" font-size="10" font-weight="700">DistilBERT Sentiment Study</text>
+            <rect x="22" y="42" width="176" height="16" rx="3" fill="#F1F5F9" />
+            <rect x="22" y="42" width="124" height="16" rx="3" fill="#2B7DE9" />
+            <text x="28" y="53" fill="#FFFFFF" font-size="8" font-weight="600">Preprocessing vs. Translation</text>
+            <rect x="22" y="65" width="176" height="16" rx="3" fill="#F1F5F9" />
+            <rect x="22" y="65" width="146" height="16" rx="3" fill="#1E2022" />
+            <text x="28" y="76" fill="#FFFFFF" font-size="8" font-weight="600">Bayesian &amp; Random Search</text>
+            <text x="22" y="100" fill="#64748B" font-size="8">Undergraduate Thesis &bull; Food Prices</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Food Price Sentiment (Thesis)</div>
+          <div class="card-meta">NLP Classification &bull; DistilBERT</div>
+        </div>
+      </a>
+
+      <!-- Card 6: All Repositories -->
+      <a class="work-card" href="https://github.com/yourerrandboy01?tab=repositories" target="_blank">
+        <div class="card-thumb">
+          <svg width="220" height="125" viewBox="0 0 220 125" fill="none">
+            <rect x="10" y="10" width="200" height="105" rx="4" fill="#FFFFFF" stroke="#E2E8F0" />
+            <circle cx="110" cy="52" r="20" fill="#EFF6FF" />
+            <text x="102" y="58" fill="#2B7DE9" font-size="18" font-weight="700">+</text>
+            <text x="58" y="88" fill="#1E2022" font-size="9.5" font-weight="600">Explore All GitHub Repos</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">More on GitHub</div>
+          <div class="card-meta">Code &amp; Colab Notebooks</div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- About & Toolkit -->
+  <section id="about" class="about-section">
+    <div class="about-inner">
+      <div>
+        <h2>About</h2>
+        <p>
+          Fresh Data Science graduate from Telkom University focused on clean data pipelines, statistical checks, forecasting, and applied NLP in Python.
+        </p>
+        <p id="contact">
+          Open to data analytics, data processing, and statistical/data science internship and entry-level opportunities.
+        </p>
+      </div>
+      <div id="toolkit">
+        <h2>Toolkit</h2>
+        <p>Core languages, libraries, and data tools used across projects:</p>
+        <div class="stack-list">
+          <span class="stack-pill">Python</span>
+          <span class="stack-pill">Pandas &amp; NumPy</span>
+          <span class="stack-pill">Scikit-Learn</span>
+          <span class="stack-pill">PyTorch</span>
+          <span class="stack-pill">SQL</span>
+          <span class="stack-pill">Excel &amp; Sheets</span>
+          <span class="stack-pill">Hugging Face</span>
+          <span class="stack-pill">Git &amp; GitHub</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2026 Nauval Azmi Silalahi</span>
+      <div class="footer-links">
+        <a href="#about">about</a>
+        <a href="#work">portfolio</a>
+        <a href="#toolkit">toolkit</a>
+        <a href="https://github.com/yourerrandboy01" target="_blank">github</a>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
